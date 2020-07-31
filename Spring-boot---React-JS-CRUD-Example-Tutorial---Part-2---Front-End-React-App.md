@@ -1,3 +1,76 @@
+# 4. package.json
+This file contains all the required dependencies for our React JS project. Most importantly, u can check the current version of React that you are using. It has all the scripts to start, build, and eject our React app.
+```json
+{
+  "name": "react-frontend",
+  "version": "0.1.0",
+  "private": true,
+  "dependencies": {
+    "@testing-library/jest-dom": "^4.2.4",
+    "@testing-library/react": "^9.5.0",
+    "@testing-library/user-event": "^7.2.1",
+    "axios": "^0.19.2",
+    "bootstrap": "^4.5.0",
+    "react": "^16.13.1",
+    "react-dom": "^16.13.1",
+    "react-router-dom": "^5.2.0",
+    "react-scripts": "3.4.1"
+  },
+  "scripts": {
+    "start": "react-scripts start",
+    "build": "react-scripts build",
+    "test": "react-scripts test",
+    "eject": "react-scripts eject"
+  },
+  "eslintConfig": {
+    "extends": "react-app"
+  },
+  "browserslist": {
+    "production": [
+      ">0.2%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
+  }
+}
+
+```
+# EmployeeService.js
+```javascript
+import axios from 'axios';
+
+const EMPLOYEE_API_BASE_URL = "http://localhost:8080/api/v1/employees";
+
+class EmployeeService {
+
+    getEmployees(){
+        return axios.get(EMPLOYEE_API_BASE_URL);
+    }
+
+    createEmployee(employee){
+        return axios.post(EMPLOYEE_API_BASE_URL, employee);
+    }
+
+    getEmployeeById(employeeId){
+        return axios.get(EMPLOYEE_API_BASE_URL + '/' + employeeId);
+    }
+
+    updateEmployee(employee, employeeId){
+        return axios.put(EMPLOYEE_API_BASE_URL + '/' + employeeId, employee);
+    }
+
+    deleteEmployee(employeeId){
+        return axios.delete(EMPLOYEE_API_BASE_URL + '/' + employeeId);
+    }
+}
+
+export default new EmployeeService()
+```
 # React List Employee Component
 In this section, we will create a new folder called components inside src folder. Then create a new file called ListUserComponent.jsx.
 Within this file create a React class component named ListUserComponent with following content:
@@ -218,6 +291,18 @@ export default FooterComponent
 
 ```
 # Configure Routing
+To use React Router, you first have to install it using NPM:
+```npm
+npm install react-router-dom
+```
+You'll need to import BrowserRouter, Route, and Switch from react-router-dom package:
+```javascript
+import React, { Component } from 'react';
+import { BrowserRouter, Route, Switch } from 'react-router-dom';
+```
+Let's open App component and configure routing. We use the Switch element (open and closing tags) these ensure that only one component is rendered at a time.
+
+Replace App component with following code:
 ```javascript
 import React from 'react';
 import logo from './logo.svg';
@@ -378,12 +463,12 @@ export default CreateEmployeeComponent
 ```
 Let's understand the above code.
 
-We retrieve employee id from the route using following line of code:
+We retrieve employee id from the route using the following line of code:
 ```
 this.props.match.params.id
 ```
 In the constructor, we have declared our state variables and bind the different methods so that they are accessible from the state inside of the render() method.
-```
+```javascript
 constructor(props) {
         super(props)
 
