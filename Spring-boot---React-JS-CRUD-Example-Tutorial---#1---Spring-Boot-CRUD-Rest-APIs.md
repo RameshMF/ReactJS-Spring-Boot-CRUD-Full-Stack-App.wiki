@@ -72,7 +72,7 @@ Following is the packing structure of our Employee Management System -
     </build>
 </project>
 ```
-4. Configuring MySQL Database
+# 4. Configuring MySQL Database
 Configure application.properties to connect to your MySQL database. Let's open an application.properties file and add the following database configuration to it. Also, note that we have added MySQL dependency to pom.xml so spring boot will auto-configure all database related beans and configurations internally.
 ```properties
 spring.datasource.url=jdbc:mysql://localhost:3306/employee_management_system?useSSL=false
